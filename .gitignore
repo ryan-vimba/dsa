@@ -1,0 +1,24 @@
+# Build output
+build/
+# CLion's default build directories
+cmake-build-*/
+# generated; symlinked from build/
+compile_commands.json
+
+# CMake artifacts (in case any land outside build/)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.o
+*.a
+*.out
+
+# IDE / editor
+.idea/
+.vscode/
+
+# Tooling
+.claude/
+
+# macOS
+.DS_Store
