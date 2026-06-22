@@ -3,6 +3,23 @@
 #include <stdbool.h>
 #include "priority_queue.h"
 
+/*
+ * This is a generic priority queue created with an arbitrary but fixed capacity and payload size. It's implemented
+ * using a single contiguous array, but is treated like a heap. If the parent is at index i, its left child, if it
+ * exists, would be at index (2 * i) + 1, and the right child would be at index (2 * i) + 2. As this is a min-heap,
+ * the weight of a parent will always be less than or equal to the weight of its children.
+ *
+ * To push a new element on the queue, we add the new element to the end of the array and then sift it up the heap,
+ * swapping its position with its parent until the min-heap invariant is re-established.
+ *
+ * To pop an element from the queue, we copy the root node to the output variables, copy the last element to the root
+ * position, and then sift the root downward until the min-heap invariant is re-established.
+ *
+ * Sifting up or down involves comparing the weight of the parent node with that of each of its children, and swapping
+ * the parent with the min-weight child unless the parent is already the min-weight node. In the case that both children
+ * are equal and smaller than the parent, we swap the parent with the left child.
+ */
+
 typedef struct {
     int weight;
     uint8_t payload[];

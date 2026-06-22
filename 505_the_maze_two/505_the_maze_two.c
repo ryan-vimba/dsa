@@ -4,6 +4,27 @@
 
 #include "priority_queue.h"
 
+/*
+ * We use Dijkstra's algorithm to find the shortest distance from start to destination through the input maze.
+ * We use a 2d array to store the minimum distance found to each location in the maze, initialized to INT_MAX.
+ *
+ * Dijkstra's algorithm uses a BFS-style search, starting from a single location, calculating the distance to all
+ * other locations in the graph. We use a min-heap to check locations based on their distance from the starting
+ * point, checking the closest point first.
+ *
+ * The ball rolls in a stright line until it hits a wall and stops, so these natural stopping locations are the only
+ * reachable locations in our graph. We initialize our min-heap with the starting location and a weight of zero.
+ * For each location in queue, we check if it's valid, i.e, the distance we stored to get there is still the minimum
+ * known distance to that location, and then try rolling the ball up, down, left and right, until it hits a wall. If
+ * the distance to reach that location is shorter than our known minimum, we add it to our min-heap.
+ *
+ * When the min-heap is empty, we have found the shortest path to every square in the maze, so we check the distance
+ * to the destination and return it, unless it was unreachable, in which case we return -1.
+ *
+ * Future improvements
+ * - Remove min_distances array. Store the min distances as negative values in the maze array itself.
+ */
+
 typedef struct {
     int x;
     int y;
@@ -43,7 +64,6 @@ void free_min_distances(int **min_distances, int maze_size) {
     free(min_distances);
 }
 
-// One future improvement would be to store min distances in maze as negative values
 int shortest_distance(int** maze, int maze_size, int* maze_col_size, int* start, int startSize, int* destination, int destinationSize) {
     int **min_distances = create_min_distances(maze_size, maze_col_size[0]);
     if (min_distances == NULL) return -1;
